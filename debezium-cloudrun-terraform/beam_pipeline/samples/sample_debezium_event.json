@@ -1,0 +1,23 @@
+{
+  "payload": {
+    "before": null,
+    "after": {
+      "Id": 1001,
+      "Name": "Sample Customer",
+      "Status": "ACTIVE"
+    },
+    "source": {
+      "version": "3.0.0.Final",
+      "connector": "sqlserver",
+      "name": "sqlserver",
+      "db": "source_db",
+      "schema": "dbo",
+      "table": "Customer",
+      "change_lsn": "00000027:00000758:0003",
+      "commit_lsn": "00000027:00000758:0004",
+      "ts_ms": 1730000000000
+    },
+    "op": "c",
+    "ts_ms": 1730000001000
+  }
+}

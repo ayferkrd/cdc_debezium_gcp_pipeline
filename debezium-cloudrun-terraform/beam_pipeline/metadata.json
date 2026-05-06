@@ -1,0 +1,24 @@
+{
+  "name": "SQL Server Debezium CDC to BigQuery",
+  "description": "Consumes Debezium CDC events from Pub/Sub, transforms them with Apache Beam Python, writes valid records to BigQuery, and publishes invalid records to a dead-letter Pub/Sub topic.",
+  "parameters": [
+    {
+      "name": "input_subscription",
+      "label": "Input Pub/Sub subscription",
+      "helpText": "Full Pub/Sub subscription path, for example projects/<PROJECT_ID>/subscriptions/sqlserver-cdc-events-sub.",
+      "regexes": ["^projects\/[^\/]+\/subscriptions\/[^\/]+$"]
+    },
+    {
+      "name": "output_table",
+      "label": "Output BigQuery table",
+      "helpText": "BigQuery table in PROJECT:DATASET.TABLE format.",
+      "regexes": ["^[^:]+:[^.]+\\.[^.]+$"]
+    },
+    {
+      "name": "deadletter_topic",
+      "label": "Dead-letter Pub/Sub topic",
+      "helpText": "Full Pub/Sub topic path for invalid messages, for example projects/<PROJECT_ID>/topics/sqlserver-cdc-deadletter.",
+      "regexes": ["^projects\/[^\/]+\/topics\/[^\/]+$"]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+project_id = "your-gcp-project-id"
+region     = "australia-southeast1"
+
+service_name = "debezium-server"
+image_uri    = "australia-southeast1-docker.pkg.dev/your-gcp-project-id/cdc-containers/debezium-server:v1"
+
+pubsub_topic_name        = "sqlserver-cdc-events"
+pubsub_subscription_name = "sqlserver-cdc-events-sub"
+deadletter_topic_name    = "sqlserver-cdc-deadletter"
+
+sqlserver_host               = "10.0.0.5"
+sqlserver_port               = 1433
+sqlserver_user               = "debezium_user"
+sqlserver_database           = "source_db"
+sqlserver_table_include_list = "dbo.Customer,dbo.Order"
+debezium_topic_prefix        = "sqlserver"
+
+offset_db_url  = "jdbc:sqlserver://10.0.0.6:1433;databaseName=debezium_state;encrypt=false;trustServerCertificate=true"
+offset_db_user = "debezium_state_user"
+
+# Set to false if these secrets already exist and you only want Cloud Run to reference them.
+create_secrets = true
+sqlserver_password_secret_id = "sqlserver-password"
+offset_db_password_secret_id = "offset-db-password"
+
+# Use a VPC connector when SQL Server is reachable only over private IP.
+# vpc_connector_name = "projects/your-gcp-project-id/locations/australia-southeast1/connectors/your-connector"
+# vpc_egress         = "PRIVATE_RANGES_ONLY"
+
+min_instance_count = 1
+max_instance_count = 1
+cloud_run_cpu      = "1"
+cloud_run_memory   = "1Gi"
+
+# Dataflow / Beam pipeline resources
+dataflow_service_account_id = "dataflow-cdc-sa"
+dataflow_bucket_name        = "your-gcp-project-id-dataflow-cdc-staging"
+dataflow_bucket_location    = "AU"
+bigquery_dataset_id         = "cdc_dataset"
+bigquery_table_id           = "cdc_events"
